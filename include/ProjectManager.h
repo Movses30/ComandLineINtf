@@ -10,6 +10,7 @@ class ProjectManager
 {
 private:
     std::map<std::string, ILWindowElement*> m_mWindowsObj;
+    std::vector<ILWindowElement*>     m_pVecILWindowElement;
 
 public:
     bool addWindow(ILWindowElement* window);
