@@ -1,4 +1,6 @@
 #include "AddTableCmd.h"
+#include "TableWindow.h"
+
 #include "ProjectManager.h"
 #include <iostream>
 #include <stdexcept>
@@ -12,7 +14,7 @@ void AddTableCmd::execute(const std::vector<std::string>& args)
         throw std::runtime_error("Usage: add_table <id> <rowCount> <colCount> <parentWindowId> <row> <col>");
     }
     
-    Window* pTable = new Window( args[0]
+    ILWindowElement* pTable = new TableWindow( args[0]
                    , "table"
                    , std::stoi(args[1])
                    , std::stoi(args[2])

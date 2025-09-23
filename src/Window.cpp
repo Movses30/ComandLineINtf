@@ -19,6 +19,35 @@ Window::Window(const std::string& id, const std::string& type,
     std::cout << " Call Constructor Window" << std::endl;
 }
 
+const std::string& Window::getId() const 
+{
+    return m_sId; 
+}
+
+const std::string&  Window::getParentId() const 
+{ 
+    return m_sParentId; 
+}
+
+int Window::getRowCount() const 
+{
+    return m_RowCount; 
+}
+
+int Window::getColCount() const 
+{ 
+    return m_ColCount;
+}
+
+int Window::getRow() const 
+{ 
+    return m_Row;
+}
+
+int Window::getCol() const 
+{ 
+    return m_Col; 
+}
 nlohmann::json Window::toJson() const {
     nlohmann::json j;
     j["id"] = m_sId;

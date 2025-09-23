@@ -35,10 +35,10 @@ int main() {
         }
         console.parseCommand(input);
     }
-    std::vector<Window*>  pvWindows = projectManager.getAllWindows();
+    std::vector<ILWindowElement*>  pvWindows = projectManager.getAllWindows();
     for(auto  vobj : pvWindows)
     {
-        std::cout << " vobj \n "<<vobj->m_sId<< std::endl;
+        std::cout << " vobj \n "<<vobj<< std::endl;
         delete vobj;
     }
 

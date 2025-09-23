@@ -1,28 +1,21 @@
-class IWindowElement 
+#pragma once
+
+#include <nlohmann/json.hpp>
+
+class ILWindowElement 
 {
 public:
-        
-    int         GetCol()m_Col;
-    int         GetRowCount();   //m_RowCount;
-    int         GetRow();        //m_Row;
-    int         GetColCount();   //m_ColCount;
-    std::string GetParentID();   //m_sParentId;
-    std::string GetID();
-    std::string GetName();       //m_sType;
-    std::string m_sText;
+    virtual ~ILWindowElement() = default;
 
-    nlohmann::json toJson() const;
-    static IWindowElement* fromJson(const nlohmann::json& j);
+    virtual nlohmann::json toJson() const = 0;
+
+    static ILWindowElement* fromJson(const nlohmann::json& j);
+
+protected:
+    ILWindowElement() = default;
+
 private:
+    ILWindowElement(ILWindowElement&&) = delete;
+    ILWindowElement& operator=(const ILWindowElement&&) = delete;
+};
 
-    std::string m_sId;
-    std::string m_sType;
-    int m_RowCount;
-    int m_ColCount;
-    std::string m_sParentId;
-    int m_Row;
-    int m_Col;
-    std::string m_sText;
-
-
-}

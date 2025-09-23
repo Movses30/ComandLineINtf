@@ -13,7 +13,7 @@ void AddTextCmd::execute(const std::vector<std::string>& args)
     }
     
     // Create a text window
-    Window* pText =  new  Window(args[0]
+    ILWindowElement* pText =  new  Window(args[0]
                   , "text"
                   , 1 
                   , args[1].length()
