@@ -10,7 +10,7 @@ class DeleteWindowCmd : public Cmd
 {
 
 private:
-    Window* m_DeletedWindow;
+    ILWindowElement* m_DeletedWindow;
     bool m_bHasStoredWindow;
 public:
     DeleteWindowCmd() : m_bHasStoredWindow(false) {}

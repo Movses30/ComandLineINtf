@@ -13,7 +13,7 @@ void DeleteWindowCmd::execute(const std::vector<std::string>& args)
         throw std::runtime_error("Usage: delete_window <id>");
     }
     
-    Window* pWindow = projectManager.getWindow(args[0]);
+    ILWindowElement* pWindow = projectManager.getWindow(args[0]);
     if (pWindow == nullptr) 
     {
         throw std::runtime_error("Window with ID " + args[0] + " not found");
@@ -31,7 +31,7 @@ void DeleteWindowCmd::undo()
     if (m_bHasStoredWindow) 
     {
         projectManager.addWindow(m_DeletedWindow);
-        std::cout << "Undid delete_window: restored window " << m_DeletedWindow->m_sId << std::endl;
+        std::cout << "Undid delete_window: restored window " << m_DeletedWindow<< std::endl;
         m_bHasStoredWindow = false;
     }
 }

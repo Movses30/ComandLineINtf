@@ -9,13 +9,13 @@
 class ProjectManager 
 {
 private:
-    std::map<std::string, Window*> m_mWindowsObj;
+    std::map<std::string, ILWindowElement*> m_mWindowsObj;
 
 public:
-    bool addWindow(Window* window);
+    bool addWindow(ILWindowElement* window);
     bool removeWindow(const std::string& id);
-    Window* getWindow(const std::string& id);
-    std::vector<Window*> getAllWindows() const;
+    ILWindowElement* getWindow(const std::string& id);
+    std::vector<ILWindowElement*> getAllWindows() const;
 
     nlohmann::json toJson() const;
     void fromJson(const nlohmann::json& j);
